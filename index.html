@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <u><h1 style="margin-left: 25px;">Register</h1></u>
+    <input id="name" type="text" placeholder="Enetr Your Name"><br><br>
+    <input id="email" type="email" placeholder="Enter Your Email"><br><br>
+    <input id="pass" type="password" placeholder="Enter Password" required><br><br>
+    <input id="cnfmpass" type="password" placeholder="Confirm Password" required><br><br>
+    <a id="regbtn" href="./login.html" type="button">Register</a>
+
+
+
+
+
+
+
+<script>
+    let name=document.querySelector("#name");
+    let email=document.querySelector("#email");
+    let password=document.querySelector("#pass");
+    let confirmpassword=document.querySelector("#cnfmpass");
+    let btn=document.querySelector("#regbtn");
+    let userarr = JSON.parse(localStorage.getItem("user")) || [];
+
+    btn.addEventListener("click",(e)=>{
+        e.preventDefault();
+        let userobj={name:name.value,email:email.value,password:password.value};
+        userarr.push(userobj);
+        localStorage.setItem("user",JSON.stringify(userarr))
+        document.querySelector("input");
+         name.value="";
+         email.value="";
+         password.value="";
+         confirmpassword.value="";
+         window.location.href = "./login.html";
+        });
+   
+
+
+</script>
+   
+</body>
+</html>

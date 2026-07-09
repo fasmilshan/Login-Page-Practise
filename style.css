@@ -1,0 +1,21 @@
+#regbtn{
+    display: block;
+    width: 60px;
+    height: 25px;
+    padding: 5px;
+    padding-left: 11px;
+    padding-top: 8px;
+    border-radius: 9px;
+    text-decoration: none;
+    background-color: black;
+    color: white;
+    margin-left: 40px;
+}
+
+#btn{
+    background-color: black;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    margin-left: 45px;
+}

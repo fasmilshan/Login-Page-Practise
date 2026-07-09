@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <u><h1 style="margin-left: 25px;">Login</h1></u>
+    <input id="email" type="email" placeholder="Enter Your E-Mail"><br><br>
+    <input id="pass" type="password" placeholder="Enter Your Password"><br><br>
+    <button id="btn">Login</button>
+
+
+
+
+
+
+    <script>
+        let email=document.querySelector("#email");
+        let password=document.querySelector("#pass");
+        let btn=document.querySelector("#btn");
+
+        btn.addEventListener("click",()=>{
+            let userarr=localStorage.getItem("user");
+            console.log(userarr);
+            let user=JSON.parse(userarr);
+            console.log(user);
+            // console.log(user[0].email);
+            if(email.value==user[0].email){
+                if(password.value==user[0].password){
+                    alert("Login Successful");
+                }else{
+                    console.log("Password Is Incorrect!");
+                    password.value="Password is incorrect!";
+                    password.style.color="red";
+
+                }
+            }else{
+                console.log("Email is incorrect!");
+                email.value="Email is incorrect!";
+                email.style.color="red";
+
+            };
+        });
+
+        
+    email.addEventListener("focus",()=>{
+        email.value="";
+        email.style.color="black";
+    });
+
+    password.addEventListener("focus",()=>{
+        password.value="";
+        password.style.color="black";
+    })
+
+
+
+
+
+
+    </script>
+</body>
+</html>
